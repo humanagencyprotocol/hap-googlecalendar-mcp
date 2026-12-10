@@ -2,7 +2,7 @@
 
 Google Calendar MCP server for the [Human Agency Protocol](https://humanagencyprotocol.com).
 
-Exposes Google Calendar v3 operations as MCP tools. Designed for use inside the [Suveren's gateway](https://github.com/suverenai/suveren-gateway), which gates each tool against an active `calendar@0.6` mandate and injects the OAuth access token from its encrypted vault.
+Exposes Google Calendar v3 operations as MCP tools. Designed for use inside [Suveren's gateway](https://github.com/suverenai/suveren-gateway), which gates each tool against an active `calendar` mandate (newest profile: `calendar@0.7`) and supplies the OAuth credentials from its encrypted vault.
 
 ## Tools
 
@@ -18,15 +18,23 @@ Exposes Google Calendar v3 operations as MCP tools. Designed for use inside the 
 
 ## Authentication
 
-Reads the OAuth2 access token from `GOOGLE_CALENDAR_ACCESS_TOKEN`. Inside HAP, the gateway supplies this from the vault after the user completes the OAuth flow in the UI — same pattern as [`hap-linkedin-mcp`](https://github.com/humanagencyprotocol/hap-linkedin-mcp).
+Reads three environment variables and exchanges the refresh token for a short-lived access token itself (refreshed before it expires):
 
-## Standalone use (outside HAP)
+| Variable | Purpose |
+|---|---|
+| `GOOGLE_CLIENT_ID` | OAuth2 client ID |
+| `GOOGLE_CLIENT_SECRET` | OAuth2 client secret |
+| `GOOGLE_CALENDAR_REFRESH_TOKEN` | OAuth2 refresh token |
+
+Inside Suveren's gateway, the gateway supplies all three from its vault after the user completes the OAuth flow in the UI.
+
+## Standalone use (outside Suveren's gateway)
 
 ```bash
-GOOGLE_CALENDAR_ACCESS_TOKEN="ya29...." npx @humanagencyp/google-calendar-mcp
+GOOGLE_CLIENT_ID="..." GOOGLE_CLIENT_SECRET="..." GOOGLE_CALENDAR_REFRESH_TOKEN="..." npx @humanagencyp/google-calendar-mcp
 ```
 
-Obtain a token via any Google OAuth2 flow with the scope `https://www.googleapis.com/auth/calendar` (or the narrower `calendar.events` + `calendar.readonly` pair).
+Obtain a refresh token via any Google OAuth2 flow with offline access and the scope `https://www.googleapis.com/auth/calendar` (or the narrower `calendar.events` + `calendar.readonly` pair).
 
 ## License
 

@@ -2,7 +2,7 @@
 
 Google Calendar MCP server for the [Human Agency Protocol](https://humanagencyprotocol.com).
 
-Exposes Google Calendar v3 operations as MCP tools. Designed for use inside the [Suveren's gateway](https://github.com/suverenai/suveren-gateway), which gates each tool against an active `calendar@0.6` mandate and injects the OAuth access token from its encrypted vault.
+Exposes Google Calendar v3 operations as MCP tools. Designed for use with [Suveren's gateway](https://github.com/suverenai/suveren-gateway), which gates each tool against an active `calendar` mandate and injects the OAuth access token from its encrypted vault.
 
 ## Tools
 
@@ -18,7 +18,7 @@ Exposes Google Calendar v3 operations as MCP tools. Designed for use inside the 
 
 ## Authentication
 
-Reads the OAuth2 access token from `GOOGLE_CALENDAR_ACCESS_TOKEN`. Inside HAP, the gateway supplies this from the vault after the user completes the OAuth flow in the UI — same pattern as [`hap-linkedin-mcp`](https://github.com/humanagencyprotocol/hap-linkedin-mcp).
+Reads the OAuth2 access token from `GOOGLE_CALENDAR_ACCESS_TOKEN`. The gateway supplies this from the vault after the user completes the OAuth flow in the UI — same pattern as [`hap-linkedin-mcp`](https://github.com/humanagencyprotocol/hap-linkedin-mcp).
 
 ## Standalone use (outside HAP)
 
